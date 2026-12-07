@@ -20,7 +20,7 @@
 %%
 %% The Current Maintainer of this work is Alceu Frigeri
 %%
-%% This is version {1.1b} {2025/10/28}
+%% This is version {1.2} {2026/12/07}
 %%
 %% The list of files that compose this work can be found in the README.md file at
 %% https://ctan.org/pkg/switch
@@ -48,7 +48,7 @@
 
 \begin{document}
 \tstitle{
-  author={Alceu Frigeri\footnote{\tsverb{https://github.com/alceu-frigeri/switch}}},
+  author={Alceu Frigeri\footnote{\tsfmt{\url{https://github.com/alceu-frigeri/switch}}}},
   date={\tsdate},
   title={The switch Package\break Version \PkgInfo{switch}{version}}
   }
@@ -56,7 +56,7 @@
 
 \begin{typesetabstract}
  
-This package offers two commands aimed at implementing a switch/case alike command.
+This package offers a set of commands aimed at implementing switch/case alike commands.
 \end{typesetabstract}
 
 \tableofcontents
@@ -64,7 +64,7 @@ This package offers two commands aimed at implementing a switch/case alike comma
 \section{Introduction}
 There are many ways to implement a switch/case alike programming structure. Notably, one can use \tsobj{\str_case:nn} from \tsobj[pkg]{expl3}, or go over a loop using \tsobj{\pdfstrcmp}, or construct an if-then-else tower, etc.
 
-This implements a solution, based on  \cite{stackexchage:switchcase}, which has the advantage, once the cases are set up, of being constant time: a single (\tsobj{\ifcsname}) is needed to select the correct code to be executed. 
+This implements a solution, based on  \citeaspkg{stackexchage:switchcase}[stackexchange], which has the advantage  of being constant time, once the cases are set up: a single (\tsobj{\ifcsname}) is needed to select the correct code to be executed. 
 
 
 
@@ -72,23 +72,24 @@ This implements a solution, based on  \cite{stackexchage:switchcase}, which has 
   The implementation creates a \tsobj{\csname} for each case, and it uses the primitive \tsobj{\ifcsname} to select the correct case.
 \end{tsremark}
 \begin{tsremark}
-  The coding is done using \tsobj[pkg]{expl3}, just for the sake of readability, in the package comments one can find an implementation using just \TeX\  primitives.
+  The coding is done using \citeaspkg{expl3}, just for the sake of readability, in the package comments one can find an implementation using just \TeX\  primitives.
 \end{tsremark}
 
-\setnewcodekey {switch} 
+\newcodekey {switch} 
   {
-    keywd2={newswitch,switch_new:Nn,addcase,switch_addcase:Nnn},
+    keywd=[2]{newswitch,switch_new:Nn,addcase,switch_addcase:Nnn},
     emph={TextCase,myCase},
-    emph2={CaseAstring},
+    emph=[2]{CaseAstring},
     codeprefix={},
     resultprefix={}
   }
 
 
-\section{Commands}
-Two set of commands are created, one to be used in a \tsobj[pkg]{expl3} code régime, and another set to be used in a user document.
+%\section{Commands}
+%Two set of commands are created, one to be used in a \citeaspkg{expl3} code régime, and another set to be used in a user document.
 
-\subsection{User Document ones}
+\section{Document Commands}
+The following two commands are meant for the end user in a \LaTeX{} document.
 \begin{codedescribe}{\newswitch}
 \begin{codesyntax}%
 \tsobj{\newswitch} \tsmeta{switch} \tsargs[marg]{default-code}
@@ -106,7 +107,7 @@ It will create a new switch \tsobj[marg]{switch}, which will expects a single ar
 It will add a \tsobj[marg]{case} to a previously defined \tsmeta{switch} and associates \tsobj[marg]{case-code} with it. \tsobj[marg]{case} will be fully expanded at definition time. Once defined one can call \tsverb[verb]{\switch{case}}, which will put said \tsobj[marg]{case-code} in the input stream.   This is just an alias for \tsobj{\switch_addcase:Nnn}.
 \end{codedescribe}
 
-\subsubsection{Example}
+\subsection{Example}
 
 First we create a switch, and associate a few (or more) cases. Note the possibility of using an auxiliary (fully expandable) macro/command when defining the cases.
 \begin{codestore}[switch02]
@@ -136,7 +137,8 @@ To use the \tsobj[marg]{switch}, one just has to call it with \tsobj[marg]{case}
 \tsdemo[switch]{switch02}[2]
 
 
-\subsection{Expl3 ones}
+\section{Expl3 Commands}
+The following commands are meant for use in a package.
 \begin{codedescribe}{\switch_new:Nn}
 \begin{codesyntax}%
 \tsobj{\switch_new:Nn} \tsmeta{switch} \tsargs[marg]{default-code}
@@ -170,7 +172,7 @@ Tests if the \tsobj[marg]{switch}, or \tsobj[marg]{case}, are defined or not. It
 Undefine the \tsobj[marg]{switch} and/or specific \tsobj[marg]{case}. Please note, when undefining a \tsobj[marg]{switch}, the \tsverb[verb]{\csname} associated with the cases aren't undefined (if needed, they have to be undefined one by one).
 \end{codedescribe}
 
-\subsubsection{Example}
+\subsection{Example}
 
 First we create a switch, and associate a few (or more) cases. Note the possibility of using an auxiliary (fully expandable) macro/command when defining the cases.
 \begin{codestore}[switch01]
@@ -228,12 +230,12 @@ If A, then \TCase{case-A}{extra-A}\par
 If X, then \TCase{case-X}{extra-X}\par
 \end{codestore}
 
-\tscode*[switch,emph={TCase},emph2={cmdX,cmdY,@gobble}]{switch03}[1]
+\tscode*[switch,emph={TCase},emph=[2]{cmdX,cmdY,@gobble}]{switch03}[1]
 \tsexec{switch03}[1]
 
 
 
-\tsdemo[switch,emph={TCase},emph2={cmdX,cmdY,@gobble}]{switch03}[2]
+\tsdemo[switch,emph={TCase},emph=[2]{cmdX,cmdY,@gobble}]{switch03}[2]
 
 Needless to say, the same applies under \tsobj[pkg]{expl3}.
 
@@ -257,13 +259,11 @@ If A, then \TxCase{case-A}{extra-A}\par
 If X, then \TxCase{case-X}{extra-X}\par
 \end{codestore}
 
-\tscode*[switch,emph={TxCase},emph2={cmdX,cmdY,use_none:n}]{switch04}[1]
+\tscode*[switch,emph={TxCase},emph=[2]{cmdX,cmdY,use_none:n}]{switch04}[1]
 \tsexec{switch04}[1]
 
-\tsdemo[switch,emph={TxCase},emph2={cmdX,cmdY,@gobble}]{switch04}[2]
+\tsdemo[switch,emph={TxCase},emph=[2]{cmdX,cmdY,@gobble}]{switch04}[2]
 
 \printbibliography
-
-
 
 \end{document} 
